@@ -4,6 +4,8 @@
 
 2. Connect to the database
 
+***
+
 `postgres=> \c demodb`
 
 3. Load the SQL file 
