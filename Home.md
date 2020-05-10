@@ -1,4 +1,7 @@
 
+`create database demodb;`
+
+
 ``
 postgres=> CREATE DATABASE demodb;
 CREATE DATABASE
