@@ -1,5 +1,5 @@
 
-`
+``
 postgres=> CREATE DATABASE demodb;
 CREATE DATABASE
 Time: 490.028 ms
@@ -67,4 +67,4 @@ demodb=> select * from log_ddl ;
 (6 rows)
 
 
-`
+``
