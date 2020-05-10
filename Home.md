@@ -4,8 +4,6 @@
 
 2. Connect to the database
 
-***
-
 `postgres=> \c demodb`
 
 3. Load the SQL file 
@@ -28,7 +26,7 @@ CREATE EVENT TRIGGER
 
 5. DDL operation is captured in the log_ddl table 
 
-
+```
 demodb=> select * from log_ddl;
 -[ RECORD 1 ]---+------------------------------
 id              | 21
@@ -56,3 +54,4 @@ txid            | 2311810
 client_addr     | 172.16.64.65
 username        | mohamedt
 time            | 2020-05-10 21:49:59.548497+00
+```
