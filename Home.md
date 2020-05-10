@@ -10,19 +10,48 @@
 
 `demodb=> \i ddl_logging.sql`
 
-Output should be like below 
+Output : 
 
-> CREATE TABLE
-> Time: 78.032 ms
-> CREATE FUNCTION
-> Time: 43.309 ms
-> CREATE FUNCTION
-> Time: 29.674 ms
-> CREATE FUNCTION
-> Time: 28.828 ms
-> CREATE EVENT TRIGGER
-> Time: 30.500 ms
-> CREATE EVENT TRIGGER
-> Time: 29.188 ms
-> CREATE EVENT TRIGGER
-> Time: 28.913 ms
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE EVENT TRIGGER
+CREATE EVENT TRIGGER
+CREATE EVENT TRIGGER
+
+4. Create a table 
+
+`CREATE TABLE t1(id int);`
+
+5. DDL operation is captured in the log_ddl table 
+
+`
+demodb=> select * from log_ddl;
+-[ RECORD 1 ]---+------------------------------
+id              | 21
+tag             | CREATE TABLE
+event           | ddl_command_start
+object_type     | none
+schema_name     | none
+object_name     | none
+object_identity | none
+pid             | 25930
+txid            | 2311810
+client_addr     | 172.16.64.65
+username        | mohamedt
+time            | 2020-05-10 21:49:59.548497+00
+-[ RECORD 2 ]---+------------------------------
+id              | 22
+tag             | CREATE TABLE
+event           | ddl_command_end
+object_type     | table
+schema_name     | public
+object_name     | none
+object_identity | public.t1
+pid             | 25930
+txid            | 2311810
+client_addr     | 172.16.64.65
+username        | mohamedt
+time            | 2020-05-10 21:49:59.548497+00
+`
